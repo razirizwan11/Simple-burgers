@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple — Burgers &amp; Sodas</title>
+  <meta name="description" content="Four burgers, four cold drinks. Order at the counter and watch it cook.">
+  <meta name="theme-color" content="#0035AD">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;800&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="layout">
+
+  <!-- ============ MENU (yellow) ============ -->
+  <section class="menu" aria-labelledby="menu-title">
+    <header class="brand-row">
+      <div class="brand">
+        <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M4 15 Q4 2 20 2 Q36 2 36 15 Z" fill="currentColor"/><rect x="2" y="18" width="36" height="5" rx="2.5" fill="currentColor"/><path d="M4 26 H36 Q36 31 31 31 H9 Q4 31 4 26 Z" fill="currentColor"/></svg>
+        <span class="brand-name">SIMPLE</span>
+      </div>
+      <span class="tagline">BURGERS · DRINKS · THAT’S IT</span>
+    </header>
+
+    <h1 id="menu-title" class="hero">PICK IT.<br>WE GRILL IT.</h1>
+    <p class="intro">Four burgers, four cold drinks. Tap to add and watch your receipt print live on the counter.</p>
+
+    <div class="tabs" role="group" aria-label="Menu section">
+      <button type="button" class="tab" data-tab="burgers" aria-pressed="true">BURGERS</button>
+      <button type="button" class="tab" data-tab="drinks" aria-pressed="false">DRINKS</button>
+    </div>
+
+    <div class="grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ============ KITCHEN (blue) ============ -->
+  <section class="kitchen" aria-label="Kitchen">
+    <div class="kitchen-head">
+      <span class="kitchen-title">THE KITCHEN</span>
+      <span class="brand-name brand-name--mobile">SIMPLE</span>
+      <span class="status"><span class="dot blink"></span><span id="statusText">GRILL IS HOT · TAKING ORDERS</span></span>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage">
+        <div class="counter-top" aria-hidden="true"></div>
+        <div class="counter-front" aria-hidden="true"></div>
+        <div class="order-here" aria-hidden="true">ORDER HERE ★</div>
+
+        <svg class="scene" id="scene" viewBox="0 0 520 600" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <g stroke="#1046C6" stroke-width="2"><line x1="-400" y1="150" x2="920" y2="150"/><line x1="-400" y1="200" x2="920" y2="200"/><line x1="-400" y1="250" x2="920" y2="250"/><line x1="-400" y1="300" x2="920" y2="300"/><line x1="-400" y1="350" x2="920" y2="350"/></g>
+          <!-- ticket rail -->
+          <rect x="24" y="36" width="210" height="10" rx="5" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+          <g transform="rotate(-4 62 46)"><rect x="44" y="44" width="36" height="52" fill="#FFFDF2" stroke="#001A57" stroke-width="3"/><g stroke="#001A57" stroke-width="3"><line x1="50" y1="58" x2="74" y2="58"/><line x1="50" y1="68" x2="70" y2="68"/><line x1="50" y1="78" x2="72" y2="78"/></g></g>
+          <g transform="rotate(3 114 46)"><rect x="96" y="44" width="36" height="52" fill="#FFFDF2" stroke="#001A57" stroke-width="3"/><g stroke="#001A57" stroke-width="3"><line x1="102" y1="58" x2="126" y2="58"/><line x1="102" y1="68" x2="120" y2="68"/></g></g>
+          <g class="new-ticket pop-svg" id="newTicket"><rect x="150" y="44" width="56" height="70" fill="#FFFDF2" stroke="#001A57" stroke-width="3"/><text id="ticketNo" x="178" y="68" text-anchor="middle" font-family="Anton, sans-serif" font-size="15" fill="#0035AD">#0000</text><g stroke="#001A57" stroke-width="3"><line x1="158" y1="82" x2="198" y2="82"/><line x1="158" y1="92" x2="190" y2="92"/><line x1="158" y1="102" x2="194" y2="102"/></g></g>
+          <!-- hood -->
+          <rect x="349" y="-200" width="42" height="270" fill="#F4E11B" stroke="#001A57" stroke-width="4"/>
+          <path d="M262 70 H478 L506 128 H234 Z" fill="#F4E11B" stroke="#001A57" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="244" y1="110" x2="496" y2="110" stroke="#001A57" stroke-width="3"/>
+          <!-- cook -->
+          <path d="M316 296 V262 Q316 232 370 230 Q424 232 424 262 V296 Z" fill="#FFFDF2" stroke="#001A57" stroke-width="4"/>
+          <circle cx="358" cy="258" r="3" fill="#001A57"/><circle cx="382" cy="258" r="3" fill="#001A57"/>
+          <circle cx="350" cy="142" r="16" fill="#FFFDF2" stroke="#001A57" stroke-width="4"/><circle cx="392" cy="142" r="16" fill="#FFFDF2" stroke="#001A57" stroke-width="4"/><circle cx="371" cy="132" r="21" fill="#FFFDF2" stroke="#001A57" stroke-width="4"/>
+          <circle cx="370" cy="196" r="30" fill="#F4E11B" stroke="#001A57" stroke-width="4"/>
+          <rect x="342" y="150" width="56" height="20" rx="4" fill="#FFFDF2" stroke="#001A57" stroke-width="4"/>
+          <ellipse cx="360" cy="192" rx="3.5" ry="3.5" fill="#001A57"><animate attributeName="ry" values="3.5;3.5;.4;3.5" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="381" cy="192" rx="3.5" ry="3.5" fill="#001A57"><animate attributeName="ry" values="3.5;3.5;.4;3.5" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse>
+          <path d="M352 206 Q361 199 370 206 Q379 199 388 206 Q380 214 370 209 Q360 214 352 206 Z" fill="#001A57"/>
+          <path d="M361 216 Q370 223 379 216" stroke="#001A57" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <polygon points="354,230 386,230 370,248" fill="#F4E11B" stroke="#001A57" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M326 244 Q302 254 298 270" stroke="#001A57" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M326 244 Q302 254 298 270" stroke="#FFFDF2" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="297" cy="271" r="9" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+          <g class="arm-spatula">
+            <animateTransform attributeName="transform" type="rotate" values="0 414 244;-14 414 244;0 414 244" dur="1.2s" repeatCount="indefinite"/>
+            <path d="M414 244 Q438 252 446 270" stroke="#001A57" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M414 244 Q438 252 446 270" stroke="#FFFDF2" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <line x1="448" y1="272" x2="468" y2="260" stroke="#001A57" stroke-width="5" stroke-linecap="round"/>
+            <path d="M462 264 L494 252 L498 260 L468 272 Z" fill="#FFFDF2" stroke="#001A57" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="447" cy="271" r="9" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+          </g>
+          <g class="arm-thumb pop-svg">
+            <path d="M414 244 Q446 236 448 196" stroke="#001A57" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M414 244 Q446 236 448 196" stroke="#FFFDF2" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <rect x="440" y="142" width="12" height="34" rx="6" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+            <rect x="434" y="168" width="30" height="30" rx="9" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+            <g stroke="#001A57" stroke-width="2.5"><line x1="436" y1="178" x2="452" y2="178"/><line x1="436" y1="188" x2="452" y2="188"/></g>
+          </g>
+          <!-- grill -->
+          <path d="M300 258 q-6 -10 0 -20 q6 -10 0 -20" stroke="#FFFDF2" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="2.4s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -26" dur="2.4s" repeatCount="indefinite"/></path>
+          <path d="M346 258 q-6 -10 0 -20 q6 -10 0 -20" stroke="#FFFDF2" stroke-width="4" fill="none" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="2.4s" begin=".8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -26" dur="2.4s" begin=".8s" repeatCount="indefinite"/></path>
+          <rect x="246" y="276" width="268" height="12" rx="3" fill="#F4E11B" stroke="#001A57" stroke-width="4"/>
+          <ellipse cx="300" cy="272" rx="22" ry="7" fill="#001A57"/>
+          <ellipse cx="348" cy="272" rx="22" ry="7" fill="#001A57"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -48;0 0" keyTimes="0;.5;1" dur="1.2s" repeatCount="indefinite"/>
+            <ellipse cx="474" cy="270" rx="20" ry="7" fill="#001A57" stroke="#F4E11B" stroke-width="2"><animateTransform attributeName="transform" type="rotate" values="0 474 270;180 474 270;360 474 270" dur="1.2s" repeatCount="indefinite"/></ellipse></g>
+          <g fill="#F4E11B"><circle cx="452" cy="262" r="2.5"><animate attributeName="opacity" values="0;1;0" dur=".6s" repeatCount="indefinite"/></circle><circle cx="496" cy="258" r="2"><animate attributeName="opacity" values="1;0;1" dur=".5s" repeatCount="indefinite"/></circle><circle cx="322" cy="262" r="2"><animate attributeName="opacity" values="0;1;0" dur=".7s" repeatCount="indefinite"/></circle></g>
+          <rect x="250" y="288" width="260" height="88" fill="#00267D" stroke="#001A57" stroke-width="4"/>
+          <rect x="392" y="302" width="100" height="56" rx="6" fill="none" stroke="#F4E11B" stroke-width="3"/><line x1="410" y1="314" x2="474" y2="314" stroke="#F4E11B" stroke-width="4" stroke-linecap="round"/>
+          <!-- receptionist -->
+          <rect x="24" y="346" width="30" height="30" rx="4" fill="#FFFDF2" stroke="#001A57" stroke-width="3"/><path d="M54 352 q12 0 12 10 q0 10 -12 10" stroke="#001A57" stroke-width="3" fill="none"/>
+          <path d="M39 338 q-4 -8 0 -16" stroke="#FFFDF2" stroke-width="3" fill="none" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>
+          <circle cx="124" cy="168" r="16" fill="#001A57"/><circle cx="124" cy="218" r="38" fill="#001A57"/>
+          <path d="M74 376 V300 Q76 266 124 264 Q172 266 174 300 V376 Z" fill="#FFFDF2" stroke="#001A57" stroke-width="4"/>
+          <polygon points="108,266 140,266 124,284" fill="#0035AD" stroke="#001A57" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="142" y="296" width="22" height="12" rx="2" fill="#F4E11B" stroke="#001A57" stroke-width="2"/>
+          <circle cx="124" cy="222" r="30" fill="#F4E11B" stroke="#001A57" stroke-width="4"/>
+          <path d="M94 218 Q98 190 124 190 Q152 190 154 214 Q138 202 120 206 Q104 208 94 218 Z" fill="#001A57"/>
+          <ellipse cx="133" cy="226" rx="3.5" ry="3.5" fill="#001A57"><animate attributeName="ry" values="3.5;3.5;.4;3.5" keyTimes="0;.93;.97;1" dur="3.3s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="149" cy="226" rx="3.5" ry="3.5" fill="#001A57"><animate attributeName="ry" values="3.5;3.5;.4;3.5" keyTimes="0;.93;.97;1" dur="3.3s" repeatCount="indefinite"/></ellipse>
+          <path d="M134 238 Q141 244 148 238" stroke="#001A57" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M92 226 Q90 184 124 184 Q158 184 156 222" stroke="#F4E11B" stroke-width="4" fill="none"/>
+          <rect x="86" y="216" width="12" height="20" rx="5" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+          <path d="M94 236 Q98 250 116 250" stroke="#F4E11B" stroke-width="3" fill="none"/><circle cx="119" cy="250" r="4" fill="#F4E11B" stroke="#001A57" stroke-width="2"/>
+          <rect x="106" y="366" width="72" height="10" rx="3" fill="#FFFDF2" stroke="#001A57" stroke-width="3"/>
+          <path d="M84 300 Q84 350 118 362" stroke="#001A57" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M84 300 Q84 350 118 362" stroke="#FFFDF2" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M164 300 Q172 344 156 360" stroke="#001A57" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M164 300 Q172 344 156 360" stroke="#FFFDF2" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <circle cx="120" cy="362" r="8" fill="#F4E11B" stroke="#001A57" stroke-width="3"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".28s" repeatCount="indefinite"/></circle>
+          <circle cx="156" cy="360" r="8" fill="#F4E11B" stroke="#001A57" stroke-width="3"><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur=".34s" begin=".12s" repeatCount="indefinite"/></circle>
+          <rect x="188" y="282" width="100" height="72" rx="8" fill="#00267D" stroke="#001A57" stroke-width="4"/>
+          <rect x="197" y="291" width="82" height="54" rx="3" fill="#0035AD"/>
+          <rect x="204" y="300" width="60" height="5" rx="2" fill="#F4E11B"><animate attributeName="width" values="0;60;60" keyTimes="0;.4;1" dur="2.4s" repeatCount="indefinite"/></rect>
+          <rect x="204" y="312" width="44" height="5" rx="2" fill="#F4E11B"><animate attributeName="width" values="0;0;44;44" keyTimes="0;.4;.7;1" dur="2.4s" repeatCount="indefinite"/></rect>
+          <rect x="204" y="324" width="52" height="5" rx="2" fill="#F4E11B"><animate attributeName="width" values="0;0;52" keyTimes="0;.7;1" dur="2.4s" repeatCount="indefinite"/></rect>
+          <rect x="230" y="354" width="16" height="14" fill="#F4E11B" stroke="#001A57" stroke-width="3"/><rect x="214" y="366" width="48" height="10" rx="3" fill="#F4E11B" stroke="#001A57" stroke-width="3"/>
+          <!-- front counter (visible in the cropped mobile view) -->
+          <rect x="-400" y="372" width="1320" height="18" fill="#F4E11B" stroke="#001A57" stroke-width="4"/>
+          <rect x="-400" y="390" width="1320" height="240" fill="#00267D"/>
+        </svg>
+
+        <!-- checkout details (fills the blue counter front once "Place order" is pressed) -->
+        <form class="checkout" id="checkoutForm" novalidate hidden aria-labelledby="checkoutTitle">
+          <div class="checkout-head">
+            <h2 class="checkout-title" id="checkoutTitle">YOUR DETAILS</h2>
+            <button type="button" class="checkout-back" id="checkoutBack">← KEEP ORDERING</button>
+          </div>
+
+          <fieldset class="seg" aria-label="Order type">
+            <label><input type="radio" name="type" value="DELIVERY" checked><span>DELIVERY</span></label>
+            <label><input type="radio" name="type" value="PICKUP"><span>PICKUP</span></label>
+          </fieldset>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">NAME</span>
+              <input type="text" name="name" autocomplete="name" required maxlength="60" placeholder="Jane Doe">
+              <span class="field-err">Tell us who it’s for.</span>
+            </label>
+            <label class="field">
+              <span class="field-label">PHONE</span>
+              <input type="tel" name="phone" autocomplete="tel" required pattern="[0-9+()\-\s]{7,20}" placeholder="555 123 4567">
+              <span class="field-err">We need a number to reach you.</span>
+            </label>
+          </div>
+
+          <label class="field" id="addressField">
+            <span class="field-label">DELIVERY ADDRESS</span>
+            <input type="text" name="address" autocomplete="street-address" required maxlength="160" placeholder="Street, building, apartment">
+            <span class="field-err">Where should we bring it?</span>
+          </label>
+
+          <fieldset class="seg seg--pay">
+            <legend class="field-label">PAYMENT</legend>
+            <label><input type="radio" name="payment" value="CASH" checked><span>CASH</span></label>
+            <label><input type="radio" name="payment" value="CARD" ><span>CARD</span></label>
+            <label><input type="radio" name="payment" value="ONLINE"><span>ONLINE</span></label>
+          </fieldset>
+
+          <label class="field">
+            <span class="field-label">NOTES FOR THE KITCHEN <em>(OPTIONAL)</em></span>
+            <textarea name="notes" rows="2" maxlength="240" placeholder="No onions, extra sauce, ring the bell…"></textarea>
+          </label>
+
+          <p class="checkout-hint">→ CONFIRM ON THE RECEIPT</p>
+        </form>
+
+        <div class="bubble" id="bubble" role="status" hidden>ORDER COMING<br>RIGHT UP!</div>
+
+        <!-- printer + receipt (becomes a bottom sheet on mobile) -->
+        <div class="printer-unit" id="printerUnit">
+          <div class="printer" id="printer">
+            <div class="roll" aria-hidden="true"></div>
+            <div class="printer-body">
+              <span class="printer-label">RCPT·01 <span class="printer-count" id="printerCount"></span></span>
+              <span class="led blink" aria-hidden="true"></span>
+              <button type="button" class="receipt-toggle" id="receiptToggle" aria-expanded="false" aria-controls="receiptDetail">VIEW RECEIPT ▴</button>
+              <div class="slot" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="receipt">
+            <div class="paper">
+              <div class="receipt-detail" id="receiptDetail">
+                <div class="receipt-head">
+                  <div class="receipt-name">SIMPLE</div>
+                  <div class="small">ORDER <span id="orderNo">#0000</span> · <span id="orderTime">--:--</span></div>
+                  <div class="small"><span id="orderType">TAKEAWAY</span> · <span id="itemCount">0 ITEMS</span></div>
+                </div>
+                <div class="customer" id="customerInfo" hidden>
+                  <hr class="dash">
+                  <div class="row"><span>FOR</span><span id="rcptName"></span></div>
+                  <div class="row"><span>PAY</span><span id="rcptPay"></span></div>
+                  <div class="rcpt-note" id="rcptNote" hidden></div>
+                </div>
+                <hr class="dash">
+                <p class="empty" id="emptyMsg">NOTHING YET.<br><span class="arrow-left">← PICK FROM THE MENU</span><span class="arrow-up">↑ PICK FROM THE MENU</span></p>
+                <ul class="lines" id="lines" aria-label="Items in your order"></ul>
+                <hr class="dash">
+                <div class="row"><span>SUBTOTAL</span><span id="subtotal">$0.00</span></div>
+                <div class="row"><span>TAX 8%</span><span id="tax">$0.00</span></div>
+              </div>
+              <div class="row total" aria-live="polite"><span>TOTAL</span><span id="total">$0.00</span></div>
+              <button type="button" class="place-btn" id="placeBtn" disabled>PLACE ORDER →</button>
+              <p class="thanks">★ THANK YOU · COME HUNGRY ★</p>
+              <div class="stamp-wrap" id="stamp" hidden><div class="stamp">SENT TO KITCHEN</div></div>
+            </div>
+            <div class="zig" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
